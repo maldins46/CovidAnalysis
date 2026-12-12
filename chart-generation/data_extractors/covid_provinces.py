@@ -14,7 +14,7 @@ from data_extractors.istat_code_groups import marche_array
 from data_extractors.geojson import provinces_geodf as raw_provinces_geodf
 
 # Constants
-RAW_DF = pd.read_csv('https://raw.githubusercontent.com/pcm-dpc/COVID-19/master/dati-province/dpc-covid19-ita-province.csv')
+RAW_DF = pd.read_csv('https://raw.githubusercontent.com/pcm-dpc/COVID-19/c36bb8458f3f25c4a1805e4cab5243acd8ac9780/dati-province/dpc-covid19-ita-province.csv')
 
 
 def extract_provinces_df():
@@ -44,7 +44,6 @@ def extract_provinces_df():
     # New positives
     df['nuovi_positivi'] = df['totale_casi'].diff()
     df['nuovi_positivi'] = df['nuovi_positivi'].apply(lambda x: x if x > 0 else float('NaN'))
-    df['nuovi_positivi'] = df['nuovi_positivi'].apply(lambda x: x if x < 400 else float('NaN'))
     df['nuovi_positivi'] = df['nuovi_positivi'].fillna(method='ffill', limit=3)
     df['nuovi_pos_per_100000_ab'] = df.apply(lambda x: x['nuovi_positivi'] / population_dict[x['codice_provincia']] * 100000,
                                              axis=1)

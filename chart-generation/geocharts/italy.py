@@ -164,7 +164,7 @@ def weekly_incidence_provinces(save_image=False, show=False):
     plt.title('Incidenza settimanale nuovi positivi\nper 100.000 abitanti, per provincia')
 
     for _, row in provinces_geodf.iterrows():
-        plt.annotate(text=row['incid_sett_100000_ab_label'], xy=row['coords'], horizontalalignment='center', fontsize=10)
+        plt.annotate(text=row['incid_sett_100000_ab_label'], xy=row['coords'], horizontalalignment='center', fontsize=7)
 
     provinces_geodf.plot(ax=ax, column='incid_sett_100000_round', legend=False,
                          cmap='OrRd', linewidth=0.6, edgecolor='0.6')
@@ -193,7 +193,7 @@ def weekly_increment_provinces(save_image=False, show=False):
     plt.title('Incremento/decremento casi rispetto alla\nsettimana precedente, per provincia')
 
     for _, row in provinces_geodf.iterrows():
-        plt.annotate(text=row['incremento_incidenza_label'], xy=row['coords'], horizontalalignment='center', fontsize=10)
+        plt.annotate(text=row['incremento_incidenza_label'], xy=row['coords'], horizontalalignment='center', fontsize=7)
 
     pos = provinces_geodf[provinces_geodf['incremento_incidenza_100'] >= 0]
     base = pos.plot(ax=ax, column='incremento_incidenza_100', legend=False,

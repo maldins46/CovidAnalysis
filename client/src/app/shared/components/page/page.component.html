@@ -1,6 +1,10 @@
 <div class="page-container" [ngClass]="{'dark': isThemeDark, 'light': !isThemeDark}">
   <div class="wrapper" [ngClass]="{'dark': isThemeDark, 'light': !isThemeDark}">
     <div class="page">
+      <div class="archive-notice" role="note">
+        <strong>Progetto archiviato.</strong> Gli aggiornamenti automatici sono terminati e i dati sono fermi
+        all'ultima esecuzione: 17 dicembre 2022 per i contagi, 19 maggio 2022 per i vaccini.
+      </div>
       <ng-content></ng-content>
     </div>
     <div class="push"></div>

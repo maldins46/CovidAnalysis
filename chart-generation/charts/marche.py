@@ -6,7 +6,6 @@ Charts about the epidemiologial evolution through time at Marche regional/provin
 """
 
 import matplotlib.pyplot as plt
-from matplotlib.dates import MonthLocator
 from data_extractors.covid_italy import italy_df
 from data_extractors.covid_regions import marche_df
 from data_extractors.covid_provinces import marche_dict
@@ -30,11 +29,7 @@ def parameters(save_image=False, show=False):
     plt.plot(marche_df['data'], marche_df['ricoverati_con_sintomi'], label="Ricoverati con sintomi")
 
     plt.title('Evoluzione di vari parametri nella regione\nMarche, in valori assoluti\n')
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -63,11 +58,7 @@ def cases_per_provinces_abs(save_image=False, show=False):
 
     plt.title('Nuovi positivi nelle provincie della regione Marche,\nin valori assoluti, 14 gg. m.a.\n')
     plt.stackplot(dates, cases_stack, labels=labels)
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -103,11 +94,7 @@ def weekly_incidence(save_image=False, show=False):
               'tra le province della regione Marche, 7 gg. m.a.\n')
 
     plt.gca().set_ylim([0, None])
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
