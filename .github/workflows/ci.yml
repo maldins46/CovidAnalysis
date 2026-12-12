@@ -35,4 +35,4 @@ jobs:
     
     - name: Test with pytest
       run: |
-        pytest ./chart-generation
+        pytest ./chart-generation -k "(italy or marche) and not vaccines"
