@@ -27,7 +27,7 @@ A COVID-19 dashboard for Italy, with a focus on the Marche region. A Python modu
 
 Scheduled GitHub Actions workflows ran the Python module every day and published the generated assets to the `gh-pages` branch, which also hosts the built Angular client. Each push to `main` redeployed the client and regenerated the charts. Those workflows have been removed; only the CI workflow (lint and tests) remains.
 
-The client could also send push notifications when new data was published, through a separate backend, [CovidAnalysisServer](https://github.com/maldins46/CovidAnalysisServer). That backend is no longer deployed, so the notification toggle was removed from the website.
+The client could also send push notifications when new data was published, through a separate backend, [CovidAnalysisServer](https://github.com/maldins46/CovidAnalysisServer). That backend is no longer deployed, so the notification button on the website now only explains what it used to do.
 
 ## Running the Python module
 

@@ -1,6 +1,6 @@
 <div class="notification-toggle">
-  <button mat-icon-button class="notifications-action" [ngClass]="{'dark': isThemeDark }" (click)="toggleNotifications()"
-          [matTooltip]="areNotifsEnabled ? 'Notifiche attive. Premi per disattivarle.' : 'Notifiche disattivate. Premi per attivarle.'" [disabled]="waitingForCompletion">
-    <mat-icon [svgIcon]="areNotifsEnabled ? 'bell-ring-outline' : 'bell-off-outline'" class="icon"></mat-icon>
+  <button mat-icon-button class="notifications-action" [ngClass]="{'dark': isThemeDark }" (click)="showArchivedNotice()"
+          matTooltip="Notifiche non più disponibili" aria-label="Notifiche non più disponibili">
+    <mat-icon svgIcon="bell-off-outline" class="icon"></mat-icon>
   </button>
 </div>
