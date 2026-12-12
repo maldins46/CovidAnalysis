@@ -15,7 +15,7 @@ from data_extractors.geojson import regions_geodf as raw_regions_geodf
 import utils
 
 # Constants
-RAW_DF = pd.read_csv('https://raw.githubusercontent.com/pcm-dpc/COVID-19/master/dati-regioni/dpc-covid19-ita-regioni.csv')
+RAW_DF = pd.read_csv('https://raw.githubusercontent.com/pcm-dpc/COVID-19/c36bb8458f3f25c4a1805e4cab5243acd8ac9780/dati-regioni/dpc-covid19-ita-regioni.csv')
 
 
 def extract_regions_df():

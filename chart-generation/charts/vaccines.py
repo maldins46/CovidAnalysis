@@ -10,7 +10,6 @@ import matplotlib.ticker as mtick
 from data_extractors.vaccines_regions import benchmark_dict, marche_df
 from data_extractors.vaccines_italy import italy_df
 from data_extractors.area_names import area_names_dict
-from matplotlib.dates import MonthLocator
 import utils
 
 
@@ -26,11 +25,7 @@ def adm_doses_italy(save_image=False, show=False):
             label='Seconde dosi')
 
     plt.title("Somministrazioni giornaliere Italia,\ncon distinzione prima dose/richiamo\n")
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -53,11 +48,7 @@ def adm_doses_marche(save_image=False, show=False):
             label='Seconde dosi')
 
     plt.title("Somministrazioni giornaliere Marche,\ncon distinzione prima dose/richiamo\n")
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -84,11 +75,7 @@ def regional_doses(save_image=False, show=False):
              label="Italia")
 
     plt.title('Andamento delle somministrazioni giornaliere\nper 100.000 abitanti, confronto tra le regioni del benchmark\n')
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -115,11 +102,7 @@ def immunes_percentage(save_image=False, show=False):
 
     plt.title('Percentuale popolazione immunizzata,\nconfronto tra le regioni del benchmark\n')
     plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(xmax=1))
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 

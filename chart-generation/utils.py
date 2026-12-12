@@ -7,10 +7,21 @@ General mathematical and analytical utilities, used in various parts of the modu
 
 import numpy as np
 import math
-from matplotlib.dates import DateFormatter
+import matplotlib.pyplot as plt
+from matplotlib.dates import DateFormatter, MonthLocator
 
 
-std_date_formatter = DateFormatter('%d %b')
+def format_date_axis():
+    """
+    Labels the x axis of the current chart once per quarter, with a minor tick
+    for each month, so that labels stay readable over multi-year series.
+    """
+
+    axis = plt.gca().xaxis
+    axis.set_major_locator(MonthLocator(bymonth=[1, 4, 7, 10]))
+    axis.set_major_formatter(DateFormatter('%b %Y'))
+    axis.set_minor_locator(MonthLocator())
+    plt.gcf().autofmt_xdate()
 
 
 def compute_x_days_mov_average(array, window=7):

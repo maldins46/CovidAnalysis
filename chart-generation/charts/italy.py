@@ -6,7 +6,6 @@ Charts about the epidemiologial evolution through time at national/regional leve
 """
 
 import matplotlib.pyplot as plt
-from matplotlib.dates import MonthLocator
 from data_extractors.covid_italy import italy_df
 from data_extractors.covid_regions import benchmark_dict
 from data_extractors.area_names import area_names_dict
@@ -30,11 +29,7 @@ def parameters(save_image=False, show=False):
     plt.plot(italy_df['data'], italy_df['ricoverati_con_sintomi'], label="Ricoverati con sintomi")
 
     plt.title('Evoluzione di vari parametri nazionali,\nin valori assoluti\n')
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -63,11 +58,7 @@ def ti_occupation(save_image=False, show=False):
     plt.title('Occupazione terapie intensive,\nconfronto tra le regioni del benchmark\n')
 
     plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(xmax=1))
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -97,11 +88,7 @@ def rt_per_regions(save_image=False, show=False):
     plt.axhline(y=1, color='y', linestyle='--', alpha=0.5, label="Scenario 2")
 
     plt.title('Evoluzione indice R(t) SIRD,\nconfronto tra le regioni del benchmark m.a. 4 gg.\n')
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 
@@ -129,12 +116,8 @@ def weekly_incidence(save_image=False, show=False):
     plt.axhline(y=50, color='tab:orange', linestyle='--', alpha=0.5, label="Basso rischio")
 
     plt.title('Incidenza settimanale nuovi positivi per 100.000 abitanti,\nconfronto tra le regioni del benchmark\n')
-    plt.gca().set_ylim([0, 600])
-    plt.gca().xaxis.set_major_locator(MonthLocator())
-    plt.gca().xaxis.set_minor_locator(MonthLocator(bymonthday=15))
-    plt.gca().xaxis.set_major_formatter(utils.std_date_formatter)
-    plt.gca().xaxis.set_minor_formatter(utils.std_date_formatter)
-    plt.gcf().autofmt_xdate(which='both')
+    plt.gca().set_ylim([0, None])
+    utils.format_date_axis()
     plt.grid(True, which='both', axis='both')
     plt.legend(loc='upper left')
 

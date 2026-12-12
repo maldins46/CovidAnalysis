@@ -5,7 +5,7 @@
 ![Top language](https://img.shields.io/github/languages/top/maldins46/CovidAnalysis)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fmaldins46.github.io%2FCovidAnalysis%2F)](https://maldins46.github.io/CovidAnalysis/)
 
-> **Archived project.** It is frozen at its original stack (Python 3.8, pandas 1.1.3, geopandas 0.9.0, Angular 11) and dependencies are intentionally not updated. Data is no longer refreshed: the charts on the website date from 17 December 2022.
+> **Archived project.** It is frozen at its original stack (Python 3.8, pandas 1.1.3, geopandas 0.9.0, Angular 11) and dependencies are intentionally not updated. Data is no longer refreshed: the website shows COVID data as of 17 December 2022 and vaccination data as of 19 May 2022. The data extractors are pinned to the matching commits of the source repositories, so the charts can be regenerated.
 
 A COVID-19 dashboard for Italy, with a focus on the Marche region. A Python module extracts relevant information from Italian open data and generates charts and summary tables, and an Angular client shows the results.
 
@@ -27,7 +27,7 @@ A COVID-19 dashboard for Italy, with a focus on the Marche region. A Python modu
 
 Scheduled GitHub Actions workflows ran the Python module every day and published the generated assets to the `gh-pages` branch, which also hosts the built Angular client. Each push to `main` redeployed the client and regenerated the charts. Those workflows have been removed; only the CI workflow (lint and tests) remains.
 
-The client could also send push notifications when new data was published, through a separate backend, [CovidAnalysisServer](https://github.com/maldins46/CovidAnalysisServer). That backend is no longer deployed, so notifications do not work.
+The client could also send push notifications when new data was published, through a separate backend, [CovidAnalysisServer](https://github.com/maldins46/CovidAnalysisServer). That backend is no longer deployed, so the notification toggle was removed from the website.
 
 ## Running the Python module
 
@@ -52,7 +52,7 @@ Run the tests:
 python -m pytest ./chart-generation
 ```
 
-Both the scripts and the tests download data from the sources above, so they need a network connection.
+Both the scripts and the tests download the pinned data snapshots from the sources above, so they need a network connection.
 
 ## Running the Angular client
 
