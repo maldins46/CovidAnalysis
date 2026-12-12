@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1797069762922,
+  "timestamp": 1797070956106,
   "index": "/CovidAnalysis/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/CovidAnalysis/favicon.ico",
         "/CovidAnalysis/index.html",
-        "/CovidAnalysis/main.d49141ae997f96df2204.js",
+        "/CovidAnalysis/main.9af87ab3b64bb5eb7223.js",
         "/CovidAnalysis/manifest.webmanifest",
         "/CovidAnalysis/polyfills.d15628b9ba7248669cd9.js",
         "/CovidAnalysis/runtime.7b63b9fd40098a2e8207.js",
@@ -64,8 +64,8 @@
     "/CovidAnalysis/assets/logo-small.png": "45c6e23503f7c39e005019f0ebf92bb35c4098ee",
     "/CovidAnalysis/assets/logo.png": "9cfbaf2476d59cfd215fe6ac3661756154f86b17",
     "/CovidAnalysis/favicon.ico": "8fc02df634ef772c704437cb73e9ec2b37498ce7",
-    "/CovidAnalysis/index.html": "8a42ad8a3a5b1821e490b04f1fff526b3df9f8c7",
-    "/CovidAnalysis/main.d49141ae997f96df2204.js": "a6b5dd99d096c46547c7c8edd99381a223828ea9",
+    "/CovidAnalysis/index.html": "b1b80126797d205a3cb5534087619af0a1d65c22",
+    "/CovidAnalysis/main.9af87ab3b64bb5eb7223.js": "d2edde15b73c1c6e799595b70a6de3439f8fc671",
     "/CovidAnalysis/manifest.webmanifest": "42b245c3ee77b97424f3d03d758f56ae21a104bb",
     "/CovidAnalysis/polyfills.d15628b9ba7248669cd9.js": "f888b31e000d9b05c8c3fef19c325d813f2b7e1b",
     "/CovidAnalysis/runtime.7b63b9fd40098a2e8207.js": "a9aafcf49f49145093fc831efd9b8e2f6c71bb9c",
